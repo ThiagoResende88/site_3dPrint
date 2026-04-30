@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   Box,
   Palette,
@@ -12,6 +13,9 @@ import { UploadSection } from "./components/UploadSection";
 import { BannerCarousel } from "./components/BannerCarousel";
 import logo from "../imports/logo2-removebg-preview.png";
 import banner from "../imports/banner2.png";
+import banner_dragon from "../imports/banner_dragon.png";
+import banner_colorido from "../imports/banner_colorido.png";
+import banner_actions from "../imports/banner_actions.jpeg";
 import banguela from "../imports/banguela2.jpeg";
 import banguela1 from "../imports/banguela.jpeg";
 import bonecoStorm from "../imports/boneco_storm2.jpeg";
@@ -25,35 +29,49 @@ import gatos1 from "../imports/gatos.jpeg";
 import zipperMarcapagina from "../imports/zipper_marcapagina4.jpeg";
 
 export default function App() {
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setIsVisible(false); // Rolando para baixo
+      } else {
+        setIsVisible(true);  // Rolando para cima
+      }
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   const bannerSlides = [
     {
-      image: banner,
-      title: "Transforme Suas Ideias em Realidade",
-      subtitle:
-        "Serviços profissionais de impressão 3D com tecnologia de ponta e engenharia de precisão",
-      badge: "🎉 Promoção de Lançamento - 10% OFF",
+      image: banner_dragon,
+      title: "",
+      subtitle: "",
+      badge: "",
       ctaText: "Solicitar Orçamento",
+      ctaLink: "https://wa.me/5511993640436",
+      buttonClassName: "mt-[330px]",
     },
     {
-      image: dragon3,
-      title: "Impressão Multicolorida",
-      subtitle:
-        "Dragões, miniaturas e peças decorativas com detalhes incríveis e cores vibrantes",
+      image: banner_colorido,
+      title: "",
+      subtitle:"",
       ctaText: "Ver Portfólio",
+      ctaLink: "#portfolio",
+      buttonClassName: "mt-[330px]",
     },
     {
-      image: bonecoStorm,
-      title: "Personagens e Action Figures",
-      subtitle:
-        "Réplicas perfeitas dos seus personagens favoritos em alta qualidade",
+      image: banner_actions,
+      title: "",
+      subtitle: "",
       ctaText: "Faça Seu Pedido",
-    },
-    {
-      image: cubo,
-      title: "Peças Funcionais",
-      subtitle:
-        "Cubos articulados, engrenagens e componentes técnicos com precisão milimétrica",
-      ctaText: "Conhecer Mais",
+      ctaLink: "https://wa.me/5511993640436",
+      buttonClassName: "mt-[330px]",
     },
   ];
 
@@ -106,12 +124,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+      <header className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <img
             src={logo}
             alt="3D Print Franca"
-            className="h-12"
+            className="h-20"
           />
           <nav className="hidden md:flex gap-8 text-gray-700">
             <a
@@ -226,7 +244,7 @@ export default function App() {
               <img
                 src={logo}
                 alt="3D Print Franca"
-                className="h-12 mb-6"
+                className="h-36 w-36 object-contain bg-white rounded-full p-0 mb-6 shadow-md"
               />
               <p className="text-gray-400 mb-6">
                 Seu parceiro de confiança para serviços
@@ -247,11 +265,11 @@ export default function App() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-cyan-400" />
-                  <span>+55 (16) 3721-XXXX</span>
+                  <span>+55 (11) 99364-0426</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-cyan-400" />
-                  <span>contato@3dprintfranca.com.br</span>
+                  <span>thiagod.resende15@gmail.com</span>
                 </div>
               </div>
             </div>

@@ -9,6 +9,9 @@ interface BannerSlide {
   subtitle: string;
   badge?: string;
   ctaText: string;
+  ctaLink?: string;
+  imageClassName?: string;
+  buttonClassName?: string;
 }
 
 interface BannerCarouselProps {
@@ -32,7 +35,7 @@ export function BannerCarousel({ slides }: BannerCarouselProps) {
     autoplaySpeed: 5000,
     fade: true,
     pauseOnHover: true,
-    arrows: true,
+    arrows: false,
   };
 
   if (!isClient) {
@@ -51,7 +54,7 @@ export function BannerCarousel({ slides }: BannerCarouselProps) {
             <img
               src={slide.image}
               alt={slide.title}
-              className="w-full h-full object-cover"
+              className={`w-full h-full ${slide.imageClassName || 'object-cover'}`}
               loading="lazy"
             />
 
@@ -72,9 +75,15 @@ export function BannerCarousel({ slides }: BannerCarouselProps) {
                     {slide.subtitle}
                   </p>
 
-                  <button className="px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg hover:from-cyan-600 hover:to-blue-700 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105">
-                    {slide.ctaText}
-                  </button>
+                  {slide.ctaText && slide.ctaLink ? (
+                    <a href={slide.ctaLink} target={slide.ctaLink.startsWith('http') ? "_blank" : "_self"} rel={slide.ctaLink.startsWith('http') ? "noopener noreferrer" : ""} className={`inline-block px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg hover:from-cyan-600 hover:to-blue-700 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 ${slide.buttonClassName || ''}`}>
+                      {slide.ctaText}
+                    </a>
+                  ) : slide.ctaText ? (
+                    <button className={`px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg hover:from-cyan-600 hover:to-blue-700 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 ${slide.buttonClassName || ''}`}>
+                      {slide.ctaText}
+                    </button>
+                  ) : null}
                 </div>
               </div>
             </div>
